@@ -54,7 +54,7 @@ release is 0.1.0, for testers (the user, 2026-11-25); how a release is cut: [`..
 | 1     | [064](./064-lighter-suggestions/readme.md): a lighter Suggestions                                       | 12-14 to 12-19  |
 | 2     | [010](./010-history/readme.md), growth: what grew since the last scan, and what Fresher cleaned         | 12-20 to 12-24  |
 | 3     | 010, the History charts and the comparison of two dates (the mockup round was skipped in autonomous mode) | 12-26 to 12-31  |
-| 4     | [010](./010-history/03-analyzers/readme.md), the analyzers: "keeps growing" and "came back after a cleanup" (built 12-15, autonomous mode, not walked) | early January   |
+| 4     | [010](./010-history/03-analyzers/readme.md), the analyzers: "keeps growing" and "came back after a cleanup" (built 12-15, walked 12-24 and 12-27) | early January   |
 | 5     | [065](./065-long-cleanups/readme.md): a long cleanup shows it is alive, and Stop stops it (added 12-23) | before the walk |
 | 6     | the walk, the test cases and the release                                                                | about 01-09     |
 
@@ -72,13 +72,13 @@ Not in 0.5.0: folder-level comparison (010), plan [014](./014-onboarding/readme.
 | 007 | [Safe development](./007-safe-development/readme.md)                 | ✔️ done       | 0.1.0   | testing, sandbox, cleaner, core, app, app/ui, repo |
 | 008 | [Safe removal and the cleanup journal](./008-safe-removal/readme.md) | ✔️ done        | 0.5.0   | core, cleaner, macos, store, engine               |
 | 009 | [System knowledge](./009-system-knowledge/readme.md)                 | ✔️ done        | 0.5.5   | core, macos, system, engine, cleaner, testing     |
-| 064 | [A lighter Suggestions: tabs, the largest first, the small folded](./064-lighter-suggestions/readme.md) | 🔨 in progress | 0.5.0 | core, engine, app/tauri, app/ui, sandbox, e2e, docs |
-| 010 | [History: growth, the timeline and the analyzers](./010-history/readme.md) | 🔨 in progress | 0.5.0 | core, store, engine, modules, app/tauri, app/ui, testing, sandbox, e2e, docs |
+| 064 | [A lighter Suggestions: tabs, the largest first, the small folded](./064-lighter-suggestions/readme.md) | ✔️ done | 0.5.0 | core, engine, app/tauri, app/ui, sandbox, e2e, docs |
+| 010 | [History: growth, the timeline and the analyzers](./010-history/readme.md) | ✔️ done | 0.5.0 | core, store, engine, modules, app/tauri, app/ui, testing, sandbox, e2e, docs |
 | 011 | [Problems and reasons](./011-diagnostics/readme.md)                 | ✔️ done       | 0.1.0   | core, engine, cleaner, testing, modules, app, app/ui |
 | 012 | [The storage map](./012-storage-map/readme.md)                       | ✔️ done       | 0.1.0   | core, macos, scanner, engine, testing, sandbox, app, app/ui |
 | 013 | [Release and distribution](./013-release/readme.md)                  | ✔️ done (01 moved to 048) | 0.1.0   | repo, ci, scripts, app, app/ui, docs              |
 | 014 | [Onboarding and the first scan](./014-onboarding/readme.md)          | 📝 draft       | later   | engine, store, app/ui                             |
-| 065 | [A long cleanup shows it is alive, and Stop stops it](./065-long-cleanups/readme.md) | 🔨 in progress | 0.5.0 | core, cleaner, store, engine, app/tauri, app/ui, diagnostics, testing, e2e, docs |
+| 065 | [A long cleanup shows it is alive, and Stop stops it](./065-long-cleanups/readme.md) | ✔️ done | 0.5.0 | core, cleaner, store, engine, app/tauri, app/ui, diagnostics, testing, e2e, docs |
 | 015 | [Module groups and ignoring a module](./015-module-groups/readme.md) | ✔️ done       | 0.1.0 | core, engine, modules, testing, app, app/ui |
 | 016 | [JetBrains IDE leftovers](./016-jetbrains/readme.md) | ✔️ done       | 0.1.0 | modules, core, sandbox, testing, app, app/ui, docs |
 | 017 | [Temporary files](./017-temp-files/readme.md)                        | ✔️ done       | 0.1.0   | core, macos, system, scanner, engine, cleaner, testing, sandbox, modules, app, app/ui |
@@ -126,3 +126,4 @@ Not in 0.5.0: folder-level comparison (010), plan [014](./014-onboarding/readme.
 | 061 | [Suggestions: one screen for everything Fresher does not tick](./061-suggestions/readme.md) | ✔️ done | 0.4.0 | core, system, engine, modules, app/tauri, app/ui, sandbox, e2e, docs |
 | 062 | [Diagnostics, the bug report and the overdue deferred items](./062-diagnostics/readme.md) | ✔️ done | 0.4.0 | core, scanner, engine, store, testing, sandbox, diagnostics, app/tauri, app/ui, scripts, e2e, docs |
 | 063 | [iPhone and iPad backups](./063-device-backups/readme.md) | ✔️ done | 0.4.0 | core, system, modules, testing, sandbox, e2e, app/tauri, docs |
+| 066 | [The test cases by hand, run by a command](./066-self-run-test-cases/readme.md) | ✅ approved | 0.6.0 | sandbox, testing, app, app/tauri, app/ui, scripts, fixtures, docs |
