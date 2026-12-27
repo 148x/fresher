@@ -386,7 +386,6 @@
   "ui.screen.largest.loading": "Reading the list.",
   "ui.screen.largest.more": "Show more",
   "ui.screen.largest.no-scan": "Scan first to see your largest files and folders.",
-  "ui.screen.largest.scanning": "Scanning. The list comes back when the scan ends.",
   "ui.screen.largest.summary.one": "{count} item, {size}",
   "ui.screen.largest.summary.other": "{count} items, {size}",
   "ui.screen.largest.title": "Largest files and folders",

@@ -16,6 +16,7 @@ import { useNavigation } from '../../state/navigation';
 import { summarizeBrought } from '../../state/selection-summary';
 import { useCore, useCoreStore } from '../../state/store';
 import { CoverageNotices } from '../permission/coverage-notices';
+import { ScanProgressCard } from '../scan/scan-progress-card';
 import { useLargestRowMenu } from '../use-largest-row-menu';
 import { useScanActions } from '../use-scan-actions';
 import { BrowseView } from './browse-view';
@@ -212,7 +213,7 @@ export const LargestScreen = (): JSX.Element => {
       <div className={styles.content}>
         <CoverageNotices />
         {scanning ? (
-          <p className={styles.state}>{t('ui.screen.largest.scanning')}</p>
+          <ScanProgressCard />
         ) : known && !scanned ? (
           <div className={styles.state}>
             <p>{t('ui.screen.largest.no-scan')}</p>

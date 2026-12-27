@@ -97,6 +97,8 @@ versioning; until 1.0.0 a minor version may change how the app behaves. How a re
   could build every row at once.
 - **The scan's progress no longer starts over without Full Disk Access**: the bar went to about 8 % and fell back to 0
   before it rose to the end. It now waits for the first files read.
+- **A scan shows its progress where you started it**: Suggestions, Largest and a category's page show the same progress as
+  Clean up while a scan runs. Suggestions used to stay empty until the scan found something.
 
 ## [0.4.1] - 2026-12-23
 

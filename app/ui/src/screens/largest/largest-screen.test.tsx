@@ -172,13 +172,13 @@ describe('LargestScreen', () => {
       expect(screen.queryByRole('checkbox', { name: /datasets/u })).not.toBeInTheDocument();
     });
 
-    it('while a scan runs it says the list comes back', async () => {
+    it('while a scan runs its card shows and no list', async () => {
       await show();
       act(() => {
         pushEvents({ modules: [], scan: 2, type: 'scan-started' });
       });
 
-      expect(await screen.findByText('Scanning. The list comes back when the scan ends.')).toBeInTheDocument();
+      expect(await screen.findByRole('region', { name: 'Scanning' })).toBeInTheDocument();
       expect(screen.queryByRole('list', { name: 'Largest files, largest first' })).not.toBeInTheDocument();
     });
 

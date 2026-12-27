@@ -14,6 +14,7 @@ import { useNavigation } from '../../state/navigation';
 import { summarizeBrought } from '../../state/selection-summary';
 import { useCore, useCoreStore } from '../../state/store';
 import { phaseOf, type ScanPhase } from '../scan/phase';
+import { ScanProgressCard } from '../scan/scan-progress-card';
 import { useScannedAgo } from '../scan/use-scanned-ago';
 import { useScanActions } from '../use-scan-actions';
 import { CannotRemove } from './cannot-remove';
@@ -55,8 +56,8 @@ const SectionLines = ({ checks, total }: SectionLinesProps): JSX.Element => (
 );
 
 // Under the toolbar: before a scan (or after a failed one) the scan hint and Scan; while a scan runs with nothing
-// counted yet, and until the finished scan's overview arrives, nothing; after a scan with nothing to suggest, the calm
-// card; otherwise the summary, "What you can do" and the sections, a tab each (one section alone has no tabs). The one
+// counted yet (its card stands above), and until the finished scan's overview arrives, nothing; after a scan with
+// nothing to suggest, the calm card; otherwise the summary, "What you can do" and the sections, a tab each (one section alone has no tabs). The one
 // shown first is open, and stays open when an earlier one appears, until the user picks another or it is gone; then the
 // first is. A picked one that comes back opens again.
 const Body = ({ fromInsight, onScan, overview, phase, waiting }: BodyProps): JSX.Element | null => {
@@ -132,8 +133,8 @@ const Body = ({ fromInsight, onScan, overview, phase, waiting }: BodyProps): JSX
 };
 
 // What Fresher found but does not tick, and what to do about each: the toolbar with when the scan finished and Scan
-// again, the summary, then "What you can do" and the sections the core counted, in its order, one open at a time. A
-// scan that found nothing for it shows one calm card; before a scan, the scan hint and Scan. The screen draws the core's
+// again, the running scan's card, the summary, then "What you can do" and the sections the core counted, in its order,
+// one open at a time. A scan that found nothing for it shows one calm card; before a scan, the scan hint and Scan. The screen draws the core's
 // counts as they are: it adds nothing and leaves nothing out. A held-back row the user ticks joins the selection: the
 // selection bar takes it to Review, as on Clean up.
 export const SuggestionsScreen = ({ fromInsight }: SuggestionsScreenProps): JSX.Element => {
@@ -171,6 +172,7 @@ export const SuggestionsScreen = ({ fromInsight }: SuggestionsScreenProps): JSX.
         title={<h1 className={styles.title}>{t('ui.screen.suggestions.title')}</h1>}
       />
       <div className={styles.content}>
+        {phase === 'scanning' ? <ScanProgressCard /> : null}
         <Body
           fromInsight={fromInsight}
           onScan={scan}

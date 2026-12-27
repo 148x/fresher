@@ -19,6 +19,7 @@ import { summarizeBrought } from '../../state/selection-summary';
 import { useCore, useCoreStore } from '../../state/store';
 import { accessOfCategories } from '../permission/category-access';
 import { useAccessStatus } from '../permission/use-access';
+import { ScanProgressCard } from '../scan/scan-progress-card';
 import { blockedKind } from '../suggestions/cannot-remove';
 import { useAppInfo } from '../use-app-info';
 import { CategoryAbout } from './category-about';
@@ -123,6 +124,7 @@ export const CategoryScreen = ({ category, module }: CategoryScreenProps): JSX.E
         )}
       </header>
       <div className={styles.content}>
+        {scanning ? <ScanProgressCard /> : null}
         {unavailable ? (
           <section aria-describedby={reasonId} aria-labelledby={unavailableId} className={styles.part}>
             <h2 className={styles.heading} id={unavailableId}>

@@ -230,7 +230,7 @@ describe('CategoryScreen', () => {
       expect(choice('keep-settings')).toBeNull();
     });
 
-    it('shows no empty state while a scan runs', async () => {
+    it('shows the scanning card and no empty state while a scan runs', async () => {
       core({ getOverview: () => IDLE });
       const { store } = await renderDetails('demo.downloads');
 
@@ -240,6 +240,7 @@ describe('CategoryScreen', () => {
 
       expect(screen.queryByText('Nothing found here')).toBeNull();
       expect(screen.queryByText('The last scan found nothing of this kind.')).toBeNull();
+      expect(screen.getByRole('region', { name: 'Scanning' })).toBeInTheDocument();
     });
 
     it('does not say nothing was found when everything found was left out', async () => {

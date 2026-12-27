@@ -543,7 +543,7 @@ categories), the engine builds them (`crates/engine/src/apps/`), the UI renders 
 - **The commands** are `get_apps(query)`, `get_app(app)`, `reveal_app(app)` and `prepare_uninstall(app, choice)`
   (`app/tauri/src/apps_commands.rs`); the engine reveals only a listed app's own path.
 - **UI**: the screens `apps` (the list, filters, "not used for"; while a scan runs, Clean up's scanning card,
-  `screens/scan/scan-progress-card.tsx`; then "Measuring your apps · n of m" with its bar from `AppsMeasuring`, the line
+  `screens/scan/scan-progress-card.tsx`, which Suggestions, Largest and a category's page show too; then "Measuring your apps · n of m" with its bar from `AppsMeasuring`, the line
   alone before the first count and after the last; an offered row has its own **Uninstall…** button, outside its open
   action) and `app` (the footprint item by item, the notice, Uninstall…); both open the uninstall dialog
   (`product/uninstall-dialog/`, plan 045): the choice at its top, then the plan's bar by kind and its items. Opening it

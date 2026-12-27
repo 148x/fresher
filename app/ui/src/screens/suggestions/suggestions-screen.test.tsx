@@ -179,6 +179,17 @@ describe('SuggestionsScreen', () => {
       expect(screen.queryByText('Nothing else to do')).not.toBeInTheDocument();
     });
 
+    it('shows no scanning card once the scan has ended', async () => {
+      const store = await openScreen(SUGGESTIONS_OVERVIEW);
+
+      act(() => {
+        store.dispatch(NEXT_STARTED);
+        store.dispatch(NEXT_FINISHED);
+      });
+
+      expect(screen.queryByRole('region', { name: 'Scanning' })).not.toBeInTheDocument();
+    });
+
     it('does not say Nothing else to do after a scan until the overview of that scan arrives', async () => {
       const store = await openScreen(NOTHING_SUGGESTED_OVERVIEW);
       expect(await screen.findByText('Nothing else to do')).toBeInTheDocument();
@@ -238,6 +249,21 @@ describe('SuggestionsScreen', () => {
   });
 
   describe('positive cases', () => {
+    it('while a scan runs its card shows above the sections found so far', async () => {
+      const store = await openScreen(SUGGESTIONS_OVERVIEW);
+
+      act(() => {
+        store.dispatch(NEXT_STARTED);
+      });
+      expect(screen.getByRole('region', { name: 'Scanning' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Scan again' })).not.toBeInTheDocument();
+
+      load(store, duringNext(withSections('held-back')));
+
+      expect(screen.getByRole('region', { name: 'Scanning' })).toBeInTheDocument();
+      expect(sectionTitles()).toStrictEqual(['Held back for now']);
+    });
+
     it('tells when the scan finished, with Scan again', async () => {
       await openScreen(SUGGESTIONS_OVERVIEW);
 
