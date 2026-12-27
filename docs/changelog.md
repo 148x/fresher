@@ -6,6 +6,8 @@ versioning; until 1.0.0 a minor version may change how the app behaves. How a re
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Your disk over time
 
 - **A new tab on History, "Disk over time"**: a chart of the space your disk used at each scan. Each scan is a dot. A
@@ -356,7 +358,8 @@ The first release, for testers: please try it on your Mac and tell us what it go
 - **Not signed with an Apple Developer ID yet**: macOS asks you to allow the first launch
   ([release notes](./releases/0.1.0.md)).
 
-[Unreleased]: https://github.com/AlexSergey/fresher/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/AlexSergey/fresher/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/AlexSergey/fresher/releases/tag/v0.5.0
 [0.4.1]: https://github.com/AlexSergey/fresher/releases/tag/v0.4.1
 [0.4.0]: https://github.com/AlexSergey/fresher/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlexSergey/fresher/releases/tag/v0.3.0
