@@ -29,15 +29,18 @@ export const ScanProgressCard = (): JSX.Element => {
     finished.map(({ module }) => module),
   );
   const module = useLookingAt(true, running, done);
+  // Before the first progress whether the core has an estimate is not known: a module that finishes then (one that
+  // lacks an access) would move the bar, which would fall back once the estimate comes.
+  const percent =
+    progress === null
+      ? 0
+      : scanPercent(progress.entries, progress.expected, { finished: done.length, started: running.length });
 
   return (
     <ScanningCard
       found={found}
       module={module === null ? null : tText({ args: {}, key: `${module}.enabled.label` })}
-      percent={scanPercent(progress?.entries ?? 0, progress?.expected ?? null, {
-        finished: done.length,
-        started: running.length,
-      })}
+      percent={percent}
       volumeName={volumeName}
     />
   );

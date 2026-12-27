@@ -95,6 +95,8 @@ versioning; until 1.0.0 a minor version may change how the app behaves. How a re
   for a choice such as "Motion" in Settings.
 - **A long list does not freeze the window**: a list of many thousands of items shown before its styles were ready
   could build every row at once.
+- **The scan's progress no longer starts over without Full Disk Access**: the bar went to about 8 % and fell back to 0
+  before it rose to the end. It now waits for the first files read.
 
 ## [0.4.1] - 2026-12-23
 

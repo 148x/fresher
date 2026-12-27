@@ -559,6 +559,25 @@ describe('ScanScreen', () => {
       expect(screen.queryByRole('heading', { level: 3, name: 'Example downloads' })).toBeNull();
       expect(screen.queryByRole('checkbox')).toBeNull();
     });
+
+    it('a module finished before the first progress does not move the bar, which would then fall back', async () => {
+      core({ getOverview: () => SCANNING });
+      await renderOverview();
+
+      act(() => {
+        pushEvents(SCAN_STARTED, {
+          insights: [],
+          leftOut: [],
+          module: 'demo',
+          outcome: { kind: 'unavailable', missing: [{ kind: 'all-files' }] },
+          scan: 1,
+          type: 'module-finished',
+        });
+      });
+
+      const card = await screen.findByRole('region', { name: 'Scanning' });
+      expect(within(card).getByRole('progressbar', { name: 'Scanning, 0 percent' })).toBeInTheDocument();
+    });
   });
 
   describe('positive cases', () => {
