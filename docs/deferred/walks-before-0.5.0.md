@@ -19,8 +19,10 @@ keyboard specs passed on 2026-12-23.) The user, 2026-12-23 (translated): "merge 
 **Walked on 2026-12-24, by the user:** every case above in its sandbox (SU-01, 02, 03, 07; GR-01 to GR-04; HI-01 to HI-04,
 HI-06, HI-07; SC-10, SC-11, SC-13 to SC-15); what the walk found is fixed on `main`. The
 same day, on a copy of the user's own history of six scans of 0.4: HI-05 passed, and so did GR-05 up to step 4 (the chart,
-the comparison and what grew are true to the data). **Left:** GR-05's step 5 and HI-08, after three scans of 0.5.0 over
-three days (the first was on 2026-12-24), and the agent's calls of each plan.
+the comparison and what grew are true to the data). **Left:** the agent's calls of each plan.
+
+**Walked on 2026-12-27, by the user,** on the real Mac, after four scans of 0.5.0 over three days: GR-05 with its step 5,
+HI-05 and HI-08 passed. What grew and the findings are true to the data.
 
 **What it needs:** each sandbox from `main` (`rm -rf sandbox/<name> && npm run dev:sandbox -- <name>`), and real scans a
 day or more apart for GR-05, HI-05 and HI-08. A finding becomes a fix on `main`; then the plan's conclusions get the walk's

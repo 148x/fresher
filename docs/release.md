@@ -124,8 +124,10 @@ The repository's rulesets (Settings → Rules → Rulesets, made 2026-11-30) kee
    versions.
 4. **Check and commit.** `npm run check:version -- X.Y.Z` passes; the change is one commit on `main`
    (`chore(repo): release X.Y.Z`) through the hooks.
-5. **Test cases by hand.** Every case of [`test-cases/`](./test-cases/README.md) is run on the release's commit and
-   its result written in the column of the new version. A failed case is fixed (with an autotest where one can hold
+5. **Test cases by hand.** Of [`test-cases/`](./test-cases/README.md), these are run, and each result is written in the
+   column of the new version: the cases new in the release, those its changes touch, and always the deletion cases
+   (`sandbox-cleanup.md`). The list is agreed with the user before the run; a case left out keeps its "—". A case that
+   passed on `main` during the release's work counts, unless a later change touches it. A failed case is fixed (with an autotest where one can hold
    it) and run again before the tag; a case that fails because of a known issue is marked ⚠️ and the issue named.
 6. **The demo video.** The README and the website show `assets/demo/cleanup.gif`, so it is recorded again for every
    release that changes a screen it shows, the sidebar included; when nothing in it changed, say so and go on:
