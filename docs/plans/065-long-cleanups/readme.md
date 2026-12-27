@@ -1,6 +1,6 @@
 # 065 — A long cleanup shows it is alive, and Stop stops it
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, cleaner, store, engine,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, cleaner, store, engine,
 app/tauri, app/ui, diagnostics, testing, e2e, docs
 
 **Approved by the user on 2026-12-23**, with the agent's calls below, to be built autonomously with the recommended
@@ -8,10 +8,10 @@ decisions. The exact contracts, and where the code proved this draft wrong: [`00
 
 | #  | Plan                                                  | Status        | Modules                                              |
 | -- | ----------------------------------------------------- | ------------- | ---------------------------------------------------- |
-| 01 | [The contracts and the journal](./01-core/readme.md)  | 🔨 in progress | core, store, testing, diagnostics, app/tauri, app/ui |
-| 02 | [The cleaner](./02-cleaner/readme.md)                 | 🔨 in progress | cleaner, docs                                        |
-| 03 | [The engine and the screen](./03-engine-ui/readme.md) | 🔨 in progress | engine, app/ui                                       |
-| 04 | [Finish](./04-finish/readme.md)                       | 🔨 in progress | e2e, app/ui, docs                                    |
+| 01 | [The contracts and the journal](./01-core/readme.md)  | ✔️ done      | core, store, testing, diagnostics, app/tauri, app/ui |
+| 02 | [The cleaner](./02-cleaner/readme.md)                 | ✔️ done      | cleaner, docs                                        |
+| 03 | [The engine and the screen](./03-engine-ui/readme.md) | ✔️ done      | engine, app/ui                                       |
+| 04 | [Finish](./04-finish/readme.md)                       | ✔️ done      | e2e, app/ui, docs                                    |
 
 In this order; 03's screen needs only 01.
 
@@ -102,6 +102,8 @@ The user, 2026-12-23:
 
 ## Agent's calls (to check)
 
+The user confirmed the agent's calls on 2026-12-27.
+
 1. The threshold is 5 seconds, the same as the log's.
 2. The progress goes out at most once a second.
 3. The Trash's one call shows time only, never a made-up count.
@@ -110,9 +112,10 @@ The user, 2026-12-23:
 
 ## Conclusions
 
-Built, not done: the user has not seen it yet ([the walk](./04-finish/readme.md#the-walk)). What each part found and
+Built and walked ([the walk](./04-finish/readme.md#the-walk)). What each part found and
 decided is in its own readme. Merged on 2026-12-23 before the walk, at the user's word;
-the walk is due before the 0.5.0 release ([the deferred walks](../../deferred/walks-before-0.5.0.md)). Still open: the
-walk, and the two checks of pictures on the developer's Mac ([04](./04-finish/readme.md#conclusions)). The cause of
+the user walked SC-10, SC-11 and SC-13 to SC-15 on 2026-12-24, and the plan is closed on 2026-12-27. The two checks of
+pictures left open by [04](./04-finish/readme.md#conclusions) are done: the WebKit specs passed on 2026-12-23, and every
+WebKit and Chromium spec passed on the developer's Mac on 2026-12-27. The cause of
 issue #26 was found the same day, from the reporter's process sample, and fixed in 0.4.1: the walk of mapped files took
 about 34 s there and was repeated for every item ([the hack](../../hacks/README.md)).

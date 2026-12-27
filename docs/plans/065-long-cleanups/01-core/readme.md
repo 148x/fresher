@@ -1,6 +1,6 @@
 # 065/01 — The contracts and the journal
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, store, testing, diagnostics,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, store, testing, diagnostics,
 app/tauri, app/ui
 
 | #   | Step                                                          | Status      | Modules                                           |
@@ -12,7 +12,7 @@ app/tauri, app/ui
 
 ## Conclusions
 
-Built; the plan is not done until the user has seen the result ([the walk](../04-finish/readme.md#the-walk)).
+Built, and walked by the user on 2026-12-24 ([the walk](../04-finish/readme.md#the-walk)).
 
 - Four releases, 0.1.0 to 0.4.0, wrote journal version 2. A version 2 journal made by the version 2 code is a fixture
   (`fixtures/journal/v2.jsonl`): it reads equal to what it was written from, and the first write keeps it byte for byte

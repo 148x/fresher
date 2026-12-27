@@ -11,8 +11,8 @@ The user's walk follows, below.
 
 ## Conclusions
 
-**Built on 2026-12-14** on `feat/064-lighter-suggestions`; merged before the walk, which is still to do. The global plan stays
-in progress until the user has walked it.
+**Built on 2026-12-14** on `feat/064-lighter-suggestions`; merged before the walk, which the user did on
+2026-12-24 and 2026-12-27.
 
 - The sandbox `suggestions.toml` sets the threshold to 10 MB, so its files stay small (134 MB on the disk by `du`): six
   large held files (five in view, one folded), three small ones, a 14 MiB step and a 1 MiB step, and the running download

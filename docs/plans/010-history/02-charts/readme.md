@@ -1,6 +1,6 @@
 # 010/02 — Charts and two dates: the disk over time, and two scans compared
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-15 · **Modules:** core, store, engine, app/tauri,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-15 · **Modules:** core, store, engine, app/tauri,
 app/ui, sandbox, e2e, docs
 
 The draft is [`../readme.md`](../readme.md); part 01, growth, is designed in [`../00-design.md`](../00-design.md) and
@@ -408,6 +408,8 @@ None is left open; each got its recommended answer, below, for the user to confi
 
 ## Agent's calls (to check)
 
+The user confirmed the agent's calls on 2026-12-27.
+
 1. **No mockup round**: the roadmap said "mockups first"; in autonomous mode the recommended variant is built and shown
    in the walk instead. **Variant A**: two tabs on History (Disk over time, Cleanups), the disk card, the category
    tiles, the comparison; not B (a new sidebar item) nor C (one long page).
@@ -451,13 +453,13 @@ None is left open; each got its recommended answer, below, for the user to confi
 ## Conclusions
 
 **Built on 2026-12-15** on `feat/010-charts`, with subagents: each step one commit and one review, the fixes of the
-reviews committed on top. The steps are done; the part stays in progress because **the user has not walked it yet**; the
+reviews committed on top. The steps are done; the user walked the part on 2026-12-24 and 2026-12-27; the
 walk is in the [global plan](../readme.md#the-walk-of-the-charts), cases
 [HI-01 to HI-05](../../../test-cases/history.md).
 
 **Merged into `main` before the walk** on the same day, at the user's word (translated): "merge into main, mark the
-check as deferred, I will look at everything later". The walk waits in
-[deferred](../../../deferred/walks-before-0.5.0.md) with those of 064 and part 01.
+check as deferred, I will look at everything later". The walk waited with those of
+064 and part 01.
 
 What the app does now: History opens on **Disk over time**: the used space at each scan as dots, with a solid line only
 where two scans may be compared and a dashed one after more than 14 days, a mark where macOS changed, a tile for each of

@@ -1,6 +1,6 @@
 # 065/02 — The cleaner
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** cleaner, docs
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** cleaner, docs
 
 | #   | Step                                                       | Status      | Modules       |
 | --- | ---------------------------------------------------------- | ----------- | ------------- |
@@ -11,7 +11,7 @@
 
 ## Conclusions
 
-Built; the plan is not done until the user has seen the result ([the walk](../04-finish/readme.md#the-walk)).
+Built, and walked by the user on 2026-12-24 ([the walk](../04-finish/readme.md#the-walk)).
 
 - Stop is read before each entry; the function that removes did not change, and `deletion_point.rs` and `types.rs` were
   not edited. Six expectations changed with the table of the design: two named by the step, and two refusals (a locked

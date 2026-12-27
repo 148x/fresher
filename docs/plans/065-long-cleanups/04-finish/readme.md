@@ -1,6 +1,6 @@
 # 065/04 — Finish
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** e2e, app/ui, docs
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** e2e, app/ui, docs
 
 | #  | Step                                          | Status  | Modules     |
 | -- | --------------------------------------------- | ------- | ----------- |
@@ -11,7 +11,7 @@ The user's walk follows, below.
 
 ## Conclusions
 
-Built; the plan is not done until the user has seen the result (the walk below).
+Built, and walked by the user on 2026-12-24 (below).
 
 - The stop falls at an exact entry with no timing in the end-to-end tests: a Trash waits after a known move. The
   uninstall after a stop is tested with an emptying to the Trash, not a permanent delete, which has no point to stop

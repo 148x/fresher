@@ -1,6 +1,6 @@
 # 010 — Design, part 01: what grew since the last scan, and what Fresher cleaned
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
 app/tauri, app/ui, testing, sandbox, e2e, docs
 
 The draft is [`readme.md`](./readme.md). This file designs the first part in full. The charts, the comparison of two
@@ -327,6 +327,8 @@ None is left open; each got its recommended answer, below, for the user to confi
 - 2026-12-14, the user: "start the implementation, work autonomously, take the recommended decisions".
 
 ## Agent's calls (to check)
+
+The user confirmed the agent's calls on 2026-12-27.
 
 1. **A category's number in a point is what can be cleaned, so it alone never proves growth.** New points keep `whole`
    beside it, and growth is the smaller of the two changes.

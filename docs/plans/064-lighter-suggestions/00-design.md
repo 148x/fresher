@@ -1,6 +1,6 @@
 # 064 — Design: a lighter Suggestions
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, engine, app/tauri, app/ui, sandbox, e2e, docs
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, engine, app/tauri, app/ui, sandbox, e2e, docs
 
 The intent, the goals and the non-goals are in [`readme.md`](./readme.md), approved on 2026-12-13. This file settles
 what the draft left open.
@@ -73,6 +73,8 @@ None.
   the setting. A ticked row stays listed at any threshold. This replaces "The fold" above for the small lines.
 
 ## Agent's calls (to check)
+
+The user confirmed the agent's calls on 2026-12-27.
 
 The calls 1 to 5 of [`readme.md`](./readme.md), and:
 

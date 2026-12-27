@@ -1,6 +1,6 @@
 # 010/01 — Growth: what grew since the last scan, and what Fresher cleaned
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
 app/tauri, app/ui, testing, sandbox, e2e, docs
 
 Design: [`../00-design.md`](../00-design.md). The steps go in this order; each is one commit that passes the hooks.
@@ -21,8 +21,8 @@ Steps 01 to 03 change what is written; nothing is shown before step 07. Step 05 
 
 ## Conclusions
 
-**Built on 2026-12-14** on `feat/010-history`, with subagents. The steps are done; the part stays in progress because
-**the user has not walked it yet**; the walk is in the [global plan](../readme.md#the-walk-of-growth).
+**Built on 2026-12-14** on `feat/010-history`, with subagents. The steps are done; the user walked the part on
+2026-12-24 and 2026-12-27; the walk is in the [global plan](../readme.md#the-walk-of-growth).
 
 What a scan of 0.5.0 does: its point keeps the macOS version, what it needs to prove a growth and which categories were
 empty; at the scan's end it is compared with the newest point at least 20 hours old; Clean up gets the card and a line

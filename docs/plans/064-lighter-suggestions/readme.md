@@ -1,6 +1,6 @@
 # 064 — A lighter Suggestions: tabs, the largest first, the small folded
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-13 · **Modules:** core, engine, app/tauri, app/ui,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-13 · **Modules:** core, engine, app/tauri, app/ui,
 sandbox, e2e, docs
 
 A one-file draft from a tester's feedback on 0.4.0. Approved by the user on 2026-12-13. The recommended decisions are taken and listed under "Agent's
@@ -83,6 +83,8 @@ None.
 
 ## Agent's calls (to check)
 
+The user confirmed the agent's calls on 2026-12-27.
+
 1. **100 MB by default**, not 500 MB: several caches of 200 to 400 MB add up to gigabytes and would all be folded, and
    Largest already uses 100 MB, so one number means "big" in the whole app. A guess until it is checked against a few
    real scans, before it is fixed.
@@ -94,8 +96,8 @@ None.
 ## Conclusions
 
 **Built on 2026-12-14** on the branch `feat/064-lighter-suggestions`, with subagents, each task reviewed. **Merged into
-`main` before the walk** on the same day, at the user's word ("merge it, I will check several at once later"): the plan
-stays in progress until the user has walked it.
+`main` before the walk** on the same day, at the user's word ("merge it, I will check several at once later"): the walk
+followed on 2026-12-24 and 2026-12-27.
 
 - The core drops the lines that free nothing, counts the lines worth a look (`notable`) and carries the threshold
   (`Overview.suggestionsMinSize`); the setting is "Smallest suggestion to show", 100 MB by default, and applies at once.
@@ -104,7 +106,7 @@ stays in progress until the user has walked it.
 - The sandbox, the end-to-end tests, the baselines, the architecture, the testing guide and the test cases follow it
   (details in the sub-plans' conclusions). All suites were green on the last commit; one WebKit test that is flaky
   also on the base commit is a [known issue](../../known-issues/ui-keyboard-e2e-hint-filter-webkit-flaky.md).
-- The agent's calls 1 to 5 above, and 6 to 14 of [`00-design.md`](./00-design.md), are still to check in the walk.
+- The agent's calls 1 to 5 above, and 6 to 14 of [`00-design.md`](./00-design.md), are confirmed by the user.
 
 ### The walk
 
@@ -112,4 +114,6 @@ stays in progress until the user has walked it.
 2. [SU-01 to SU-07](../../test-cases/suggestions.md).
 3. A real scan, to judge the 100 MB default.
 
-Then the plan is done.
+**Closed on 2026-12-27.** The user walked SU-01, 02, 03 and 07 on 2026-12-24 and SU-04 and SU-06 on 2026-12-27; SU-05 has no
+recorded answer and its cell is "—". The walk found the lines under the threshold still listed (fixed in `404ae2a4`) and
+Suggestions empty while a scan ran (fixed in `85addd61`).

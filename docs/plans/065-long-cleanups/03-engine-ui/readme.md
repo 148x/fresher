@@ -1,6 +1,6 @@
 # 065/03 — The engine and the screen
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** engine, app/ui
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** engine, app/ui
 
 | #   | Step                                                        | Status      | Modules |
 | --- | ----------------------------------------------------------- | ----------- | ------- |
@@ -11,7 +11,7 @@
 
 ## Conclusions
 
-Built; the plan is not done until the user has seen the result ([the walk](../04-finish/readme.md#the-walk)). Where the
+Built, and walked by the user on 2026-12-24 ([the walk](../04-finish/readme.md#the-walk)). Where the
 build differs from the first design, [`../00-design.md`](../00-design.md) says what was built.
 
 - A removed-in-part item is held back until the size it spoils is replaced: a finding until a scan begins, a row of

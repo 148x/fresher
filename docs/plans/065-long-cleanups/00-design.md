@@ -1,6 +1,6 @@
 # 065 — Design: a long cleanup shows it is alive, and Stop stops it
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, cleaner, store, engine,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-23 · **Modules:** core, cleaner, store, engine,
 app/tauri, app/ui, diagnostics, testing, e2e, docs
 
 The intent, the measurements, the goals and the non-goals are in [`readme.md`](./readme.md), approved on 2026-12-23.
@@ -363,6 +363,8 @@ None.
 - 2026-12-23, the user: approved with the draft's calls; build it autonomously with the recommended decisions.
 
 ## Agent's calls (to check)
+
+The user confirmed the agent's calls on 2026-12-27.
 
 The calls 1 to 5 of [`readme.md`](./readme.md), and:
 

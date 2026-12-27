@@ -1,6 +1,6 @@
 # 010 — History: growth, the timeline and the analyzers
 
-**Status:** 🔨 in progress · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-14 · **Modules:** core, store, engine, modules,
 app/tauri, app/ui, testing, sandbox, e2e, docs
 
 Approved by the user on 2026-12-14. Below is the draft of the whole plan as approved. The parts are designed one at a
@@ -74,10 +74,10 @@ two dates.
 
 | #   | Plan                                          | Status         | What                                                                                         |
 | --- | --------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------- |
-| 01  | [Growth](./01-growth/readme.md)               | 🔨 in progress | what grew since an earlier scan, and what the user cleaned, on Clean up and Apps; not walked |
-| 02  | [Charts and two dates](./02-charts/readme.md) | 🔨 in progress | the disk and the categories over time on History, and two scans compared; built, not walked  |
-| 03  | [Analyzers](./03-analyzers/readme.md)         | 🔨 in progress | "keeps growing" and "came back after a cleanup", with their rates; built, not walked         |
-| 04  | States and folder comparison                  | ⏸ hold         | not in 0.5.0: folder trees, their retention, the merge pass, the comparison down to folders  |
+| 01  | [Growth](./01-growth/readme.md)               | ✔️ done      | what grew since an earlier scan, and what the user cleaned, on Clean up and Apps |
+| 02  | [Charts and two dates](./02-charts/readme.md) | ✔️ done      | the disk and the categories over time on History, and two scans compared  |
+| 03  | [Analyzers](./03-analyzers/readme.md)         | ✔️ done      | "keeps growing" and "came back after a cleanup", with their rates         |
+| 04  | States and folder comparison                  | ⏸ hold         | [deferred](../../deferred/history-folder-comparison.md), not in 0.5.0: folder trees, their retention, the merge pass, the comparison down to folders  |
 
 Depends on plans 002, 003, 004 and, for "what came back", 008.
 
@@ -106,6 +106,8 @@ Depends on plans 002, 003, 004 and, for "what came back", 008.
 
 ## Agent's calls (to check)
 
+The user confirmed the agent's calls on 2026-12-27.
+
 Those of part 01 are in [`00-design.md`](./00-design.md). Of the draft:
 
 1. **Points for ever, states thinned**: the full detail of old scans is given up to keep the disk clean.
@@ -121,11 +123,16 @@ Part 01, growth, is built (2026-12-14, on `feat/010-history`); its conclusions a
 [`01-growth/readme.md`](./01-growth/readme.md#conclusions). It was merged into `main` before the user's walk, at the
 user's word (2026-12-14); the walk is below. Part 02, the charts and two dates, is built
 (2026-12-15, on `feat/010-charts`, conclusions in [`02-charts/readme.md`](./02-charts/readme.md#conclusions)) and was
-merged into `main` before the user's walk, at the user's word (2026-12-15). Both walks are deferred to one sitting
-before the 0.5.0 release ([deferred](../../deferred/walks-before-0.5.0.md)). The analyzers (part 03) are built
+merged into `main` before the user's walk, at the user's word (2026-12-15). Both walks were deferred to one
+sitting before the 0.5.0 release. The analyzers (part 03) are built
 (2026-12-15, on `feat/010-analyzers`, conclusions in [`03-analyzers/readme.md`](./03-analyzers/readme.md#conclusions))
-and were merged into `main` before the user's walk, at the user's word (2026-12-15); their walk joins the others, so the
-plan stays in progress.
+and were merged into `main` before the user's walk, at the user's word (2026-12-15); their walk joined the others.
+
+**Closed on 2026-12-27.** The user walked GR-01 to GR-04 and HI-01 to HI-04, HI-06, HI-07 on 2026-12-24, and GR-05, HI-05 and
+HI-08 on the real Mac on 2026-12-27, after four scans over three days: what grew and the three findings were true to the
+data. The thresholds stay: 100 MB, 14 days, 12 tiles, 3 scans over 3 days, 6 findings. Part 04, the folder trees and the
+comparison down to folders, was never part of 0.5.0 and waits in
+[deferred](../../deferred/history-folder-comparison.md).
 
 ### The walk of growth
 

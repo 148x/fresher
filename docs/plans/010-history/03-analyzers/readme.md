@@ -1,6 +1,6 @@
 # 010/03 — Analyzers: what keeps growing, and what came back after a cleanup
 
-**Status:** 🔨 in progress (built, not walked) · **Version:** 0.5.0 · **Date:** 2026-12-15 · **Modules:** core, engine, testing, app/tauri,
+**Status:** ✔️ done · **Version:** 0.5.0 · **Date:** 2026-12-15 · **Modules:** core, engine, testing, app/tauri,
 app/ui, sandbox, e2e, docs
 
 The draft is [`../readme.md`](../readme.md); part 01, growth, is designed in [`../00-design.md`](../00-design.md), part
@@ -352,6 +352,8 @@ the walk:
 
 ## Agent's calls (to check)
 
+The user confirmed the agent's calls on 2026-12-27.
+
 1. **The findings ride on `get_history`**, so opening the tab Disk over time now reads the journal's cleanups too (part
    02 read it only for a comparison or the Cleanups tab). No new command, no new loading state.
 2. **"Keeps growing"** is the newest run ending at the newest scan where every step grew by more than zero bytes: at
@@ -394,11 +396,10 @@ the walk:
 ## Conclusions
 
 **Built on 2026-12-15** on `feat/010-analyzers`, with subagents: seven steps, one commit each, a review of each, the
-fixes of the reviews on top. The part stays 🔨 in progress because **the user has not walked it yet**.
+fixes of the reviews on top. The user walked it on 2026-12-24 and 2026-12-27.
 
 **Merged into `main` before the walk**, at the user's word (2026-12-15, translated): "when done, merge into main, I
-will check everything later". The walk waits in [deferred](../../../deferred/walks-before-0.5.0.md) with those of 064
-and parts 01 and 02.
+will check everything later". The walk waited with those of 064 and parts 01 and 02.
 
 What the app does now: History's tab Disk over time shows, between the disk card and the category tiles, up to 6 tiles
 under "Look at what keeps growing": an app, a folder or a category that grew at each of the last scans (3 at least,
