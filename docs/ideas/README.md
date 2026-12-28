@@ -78,3 +78,4 @@ One file per idea, `<topic>.md`:
 | [What an installation added](./what-an-install-added.md) | 2026-12-13 | user | Start, install, Stop: what appeared in the app data places meanwhile; read-only, no claim about who wrote it |
 | [When the signing certificate is revoked](./revoked-signing-certificate.md) | 2026-12-13 | user | a runbook for the day macOS blocks the app: confirm, find the cause, withdraw, sign again, tell the users |
 | [Details of a running cleanup](./cleanup-progress-details.md) | 2026-12-23 | user | the whole path of the item in hand, the time since the start, the slowest items after it; asked for by a user of the app in issue #26 |
+| [Keeping build folders out of Time Machine](./time-machine-exclusion.md) | 2026-12-28 | user | show which build and dependency folders Time Machine backs up, with the steps to exclude them; advice only; named by a user of Bazel |

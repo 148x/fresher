@@ -26,6 +26,8 @@ on Linux, its place on macOS with 2.5.3): only `cache` and `artifacts` are offer
 
 **Bazel** (added 2026-12-28, approved by the user): a user named its C++ object files as what takes the most space on
 their Mac. The places are from Bazel's documentation and source, not yet seen on a real install.
+That user has Bazel 9 through bazelisk; their main problem is slow Time Machine backups
+([idea](../ideas/time-machine-exclusion.md)).
 
 - Start with Bazel 9 and newer, whose output is in the user's caches folder (`$XDG_CACHE_HOME/bazel` if that is set).
 - Bazel 8 and older write to `/private/var/tmp`, which is protected and never walked
