@@ -22,6 +22,16 @@ on Linux, its place on macOS with 2.5.3): only `cache` and `artifacts` are offer
 | Maven    | `~/.m2/repository`                                                                              | not a plain cache: it also holds what `mvn install` put there, which no download brings back. Stays a "never claimed" negative of plan 018's case file                                                      |
 | NuGet    | `~/.nuget/packages`; the HTTP and plugins caches as `dotnet nuget locals all --list` names them | a real install's places; only the HTTP and plugins caches, never `packages` whole (plan 055, the draft's call 4; [idea](../ideas/dotnet-nuget-packages.md))                                                 |
 | ESLint   | `.eslintcache` in a project                                                                     | a project's file, not a place under the home: with the project kinds ([idea](../ideas/more-project-kinds.md)), if at all                                                                                    |
+| Bazel    | `~/Library/Caches/bazel` (9+); `/private/var/tmp/_bazel_<user>` (8 and older)                   | asked about by a user, 2026-12-28; see "Bazel" below                                                                                                                                                        |
+
+**Bazel** (added 2026-12-28, approved by the user): a user named its C++ object files as what takes the most space on
+their Mac. The places are from Bazel's documentation and source, not yet seen on a real install.
+
+- Start with Bazel 9 and newer, whose output is in the user's caches folder (`$XDG_CACHE_HOME/bazel` if that is set).
+- Bazel 8 and older write to `/private/var/tmp`, which is protected and never walked
+  ([deletion safety](../restrictions/deletion-safety.md)). Offering it needs a separate decision of the user.
+- The output is built again, but a big C++ project can take hours: probably not Safe, and not offered while Bazel runs.
+- To check on a real install: the layout and its sign, folder permissions, the move to the Trash and put back.
 
 **The tools' own clean commands** (`pnpm store prune`, `uv cache clean`, `dotnet nuget locals all --clear`) are
 postponed too (plan 055, call 7): `dev-caches` moves to the Trash, so put back works and a permanent delete stays the
