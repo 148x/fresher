@@ -148,7 +148,7 @@ impl FoldersBench {
         };
         with_bare_ground(state, home, |ground| {
             let listed = left_alone(ground, root, &HomeItems::new(None, None), min, before);
-            let sizes = state.node(root).map(|node| node.sizes).unwrap_or_default();
+            let sizes = state.node(root).map_or_default(|node| node.sizes);
             let page = folders_page(&listed, FoldersQuery { offset: 0, limit: MAX_PAGE }, ground, sizes, min, 0);
             Self { listed, page }
         })

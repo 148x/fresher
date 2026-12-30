@@ -405,9 +405,9 @@ mod property {
                 !ignored_categories[owner] && !forest.up(at).any(|above| ignored_paths[above])
             };
             let mut oracle = [[0; 3]; 3];
-            for index in 0..count {
+            for (index, &own) in forest.own.iter().enumerate().take(count) {
                 if let Some((_, owner)) = keeper(index).filter(|&keeper| counted(keeper)) {
-                    oracle[owner] = add(oracle[owner], forest.own[index]);
+                    oracle[owner] = add(oracle[owner], own);
                 }
             }
             for (owner, id) in CATEGORIES.iter().enumerate() {

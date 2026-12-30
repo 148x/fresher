@@ -200,7 +200,7 @@ fn pascal_case(value: &str) -> String {
         .split('-')
         .map(|word| {
             let mut letters = word.chars();
-            letters.next().map(|first| first.to_ascii_uppercase().to_string() + letters.as_str()).unwrap_or_default()
+            letters.next().map_or_default(|first| first.to_ascii_uppercase().to_string() + letters.as_str())
         })
         .collect()
 }

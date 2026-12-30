@@ -155,7 +155,7 @@ const partlyOf = (
 
 const reduceEvent = (state: CleanupState, event: CleanupEvent): CleanupState => {
   const running = state.kind === 'running' ? state : null;
-  const ours = running !== null && running.cleanup === event.cleanup;
+  const ours = running?.cleanup === event.cleanup;
 
   switch (event.type) {
     case 'cleanup-finished':

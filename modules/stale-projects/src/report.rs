@@ -222,7 +222,7 @@ impl Report {
 
     /// The title of `item`, offered or left out: its outermost project's name and its folder in that project.
     fn title(&self, item: &Item<'_>, place: Where<'_>) -> Text {
-        let project = place.outermost.file_name().map_or_else(|| place.outermost.as_os_str(), |name| name);
+        let project = place.outermost.file_name().map_or(place.outermost.as_os_str(), |name| name);
         let folder = item.path.strip_prefix(place.outermost).unwrap_or(item.path);
         Text::new(self.title.clone())
             .with("project", TextArg::Text(project.to_string_lossy().into_owned()))

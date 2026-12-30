@@ -1159,6 +1159,48 @@ pub(crate) fn poison<T: Send>(mutex: &Mutex<T>) {
     assert!(poisoned.is_err());
 }
 
+/// A cleaner that acts as the fake one but protects what it is given.
+#[derive(Debug)]
+pub(crate) struct Protecting {
+    inner: FakeCleaner,
+    protection: Protection,
+}
+
+impl Protecting {
+    pub(crate) fn new(protection: Protection) -> Self {
+        Self { inner: FakeCleaner::default(), protection }
+    }
+}
+
+impl Cleaner for Protecting {
+    fn rehearse(&self, roots: &[PathBuf], items: &[PlanItem], cx: &CleanupContext<'_>, depth: Depth) -> Vec<Rehearsal> {
+        self.inner.rehearse(roots, items, cx, depth)
+    }
+
+    fn execute(
+        &self,
+        plan: ConfirmedPlan,
+        cx: &CleanupContext<'_>,
+        cancel: &CancelToken,
+        progress: &(dyn Fn(ItemProgress) + Sync),
+        out: &mut dyn FnMut(ItemDone),
+    ) -> Ended {
+        self.inner.execute(plan, cx, cancel, progress, out)
+    }
+
+    fn protection(&self) -> Protection {
+        self.protection.clone()
+    }
+
+    fn locate(&self, items: &[TrashedItem]) -> Vec<TrashState> {
+        self.inner.locate(items)
+    }
+
+    fn put_back(&self, item: &TrashedItem, cx: &CleanupContext<'_>) -> PutBackOutcome {
+        self.inner.put_back(item, cx)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
@@ -1250,47 +1292,5 @@ mod tests {
             assert_eq!((points.past(), points.past()), (Ok(past.clone()), Ok(past)));
             assert_eq!(points.reads(), 2);
         }
-    }
-}
-
-/// A cleaner that acts as the fake one but protects what it is given.
-#[derive(Debug)]
-pub(crate) struct Protecting {
-    inner: FakeCleaner,
-    protection: Protection,
-}
-
-impl Protecting {
-    pub(crate) fn new(protection: Protection) -> Self {
-        Self { inner: FakeCleaner::default(), protection }
-    }
-}
-
-impl Cleaner for Protecting {
-    fn rehearse(&self, roots: &[PathBuf], items: &[PlanItem], cx: &CleanupContext<'_>, depth: Depth) -> Vec<Rehearsal> {
-        self.inner.rehearse(roots, items, cx, depth)
-    }
-
-    fn execute(
-        &self,
-        plan: ConfirmedPlan,
-        cx: &CleanupContext<'_>,
-        cancel: &CancelToken,
-        progress: &(dyn Fn(ItemProgress) + Sync),
-        out: &mut dyn FnMut(ItemDone),
-    ) -> Ended {
-        self.inner.execute(plan, cx, cancel, progress, out)
-    }
-
-    fn protection(&self) -> Protection {
-        self.protection.clone()
-    }
-
-    fn locate(&self, items: &[TrashedItem]) -> Vec<TrashState> {
-        self.inner.locate(items)
-    }
-
-    fn put_back(&self, item: &TrashedItem, cx: &CleanupContext<'_>) -> PutBackOutcome {
-        self.inner.put_back(item, cx)
     }
 }

@@ -283,8 +283,8 @@ fn earlier_sentence(earlier: &Earlier, since: &str) -> String {
 /// since (the newest's) and a comparison is made from (the oldest's).
 fn earlier_header(files: &[CaseFile], now: SystemTime) -> (String, String, String) {
     let earlier = files.iter().map(CaseFile::earlier).find(|earlier| !earlier.is_empty()).unwrap_or_default();
-    let since = earlier.last().map(|newest| day(newest.at(now))).unwrap_or_default();
-    let oldest = earlier.first().map(|oldest| day(oldest.at(now))).unwrap_or_default();
+    let since = earlier.last().map_or_default(|newest| day(newest.at(now)));
+    let oldest = earlier.first().map_or_default(|oldest| day(oldest.at(now)));
     let mut header = match earlier {
         [] => String::new(),
         [one] => earlier_sentence(one, &since),
@@ -293,7 +293,7 @@ fn earlier_header(files: &[CaseFile], now: SystemTime) -> (String, String, Strin
             history_sentence(several, macos, now)
         }
     };
-    let cleaned = files.iter().find(|file| !file.earlier().is_empty()).map(CaseFile::cleaned).unwrap_or_default();
+    let cleaned = files.iter().find(|file| !file.earlier().is_empty()).map_or_default(CaseFile::cleaned);
     header.push_str(&cleaned_sentence(cleaned, now));
     (header, since, oldest)
 }
@@ -626,14 +626,13 @@ fn largest_sentence(largest: &LargestExpectation, texts: Option<&Dictionary>) ->
     let at = largest.at().display();
     match largest.shown() {
         Shown::Offered => {
-            let kind = largest.kind().map(|kind| format!(" as *{}*", text(kind.text_key()))).unwrap_or_default();
-            let unpacked =
-                largest.unpacked().map(|folder| format!(" It names `{folder}` beside it.")).unwrap_or_default();
+            let kind = largest.kind().map_or_default(|kind| format!(" as *{}*", text(kind.text_key())));
+            let unpacked = largest.unpacked().map_or_default(|folder| format!(" It names `{folder}` beside it."));
             format!("On Largest, `{at}` is listed{kind} and can be chosen.{unpacked}")
         }
         Shown::Absent => format!("On Largest, nothing at or below `{at}` is listed."),
         Shown::Withheld => {
-            let reason = largest.withheld().map(|reason| text(reason.text_key())).unwrap_or_default();
+            let reason = largest.withheld().map_or_default(|reason| text(reason.text_key()));
             format!("On Largest → Browse, `{at}` shows the note: {}.", reason.trim_end_matches('.'))
         }
         Shown::Listed => {

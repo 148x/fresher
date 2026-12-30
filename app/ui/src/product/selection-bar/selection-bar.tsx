@@ -36,8 +36,7 @@ const shownOf = (summary: null | Summary): null | Summary =>
   summary === null || (summary.count === 0 && summary.toCheck.categories === 0) ? null : summary;
 
 const same = (a: null | Summary, b: Summary): boolean =>
-  a !== null &&
-  a.count === b.count &&
+  a?.count === b.count &&
   a.toCheck.categories === b.toCheck.categories &&
   a.sizes.allocated === b.sizes.allocated &&
   a.sizes.completeness === b.sizes.completeness;

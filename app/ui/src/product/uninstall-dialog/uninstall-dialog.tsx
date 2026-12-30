@@ -210,9 +210,9 @@ export const UninstallDialog = ({
   const [tickedFor, setTickedFor] = useState<null | PlanId>(null);
   const [only] = choices.length === 1 ? choices : [];
   const choice = choices.find((one) => one.choice === chosen);
-  const understood = plan !== null && tickedFor === plan.plan;
+  const understood = tickedFor === plan?.plan;
   const high = plan?.summary.highest === 'high';
-  const nothing = plan !== null && plan.summary.count === 0;
+  const nothing = plan?.summary.count === 0;
   const blocked = plan === null || (high && !understood);
 
   const cancel = (

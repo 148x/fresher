@@ -40,8 +40,7 @@ pub(crate) fn check_largest(
         .overview()
         .map_err(|error| failure(name, format!("{error:?}")))?
         .last_scan
-        .map(|last| last.coverage.not_entered)
-        .unwrap_or_default();
+        .map_or_default(|last| last.coverage.not_entered);
     let home = sandbox.join("home");
     let mut places = Vec::new();
     for case in file.cases() {

@@ -164,7 +164,7 @@ fn listing<'a>(
 
 /// The cleaner's protection; nothing protected when the engine cannot clean.
 fn protection(shared: &Shared) -> Protection {
-    shared.cleanup.as_ref().map(|cleanup| cleanup.cleaner.protection()).unwrap_or_default()
+    shared.cleanup.as_ref().map_or_default(|cleanup| cleanup.cleaner.protection())
 }
 
 /// The apps running now, asked once per listing; `None` (logged) when they could not be listed.

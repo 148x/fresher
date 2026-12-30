@@ -154,7 +154,7 @@ fn group(candidates: Vec<Candidate>) -> Taken {
     let (repeated, mut single): (Vec<_>, Vec<_>) = sessions.iter().cloned().partition(twice);
     taken.sessions = std::mem::take(&mut single);
     for session in &mut taken.sessions {
-        let parent = session.transcript.path.parent().map(PathBuf::from).unwrap_or_default();
+        let parent = session.transcript.path.parent().map_or_default(PathBuf::from);
         session.folder = folders.remove(&(session.row, parent, session.id.clone()));
     }
     keyed.retain(|(id, candidate)| !repeated.iter().any(|session| session.row == candidate.row && session.id == *id));

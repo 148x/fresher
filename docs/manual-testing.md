@@ -22,7 +22,7 @@ in each plan's `00-design.md`.
 
 - [ ] Node 24.15 or newer, npm 11 or newer, and `node_modules` present: `node -v && npm -v && ls node_modules | head -1`;
       if missing or stale, `npm ci`.
-- [ ] The Rust toolchain of `rust-toolchain.toml` (1.99.1): `rustc --version`; `cargo nextest --version` (the tool is
+- [ ] The Rust toolchain of `rust-toolchain.toml` (1.101.0): `rustc --version`; `cargo nextest --version` (the tool is
       installed once with `cargo install --locked cargo-nextest`).
 - [ ] Playwright browsers for the UI e2e, once: `npx playwright install webkit chromium`.
 - [ ] Free disk space: 20 GB or more (a release build, the bench trees under `target/bench-trees/`, a second worktree

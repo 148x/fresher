@@ -643,7 +643,7 @@ impl Engine {
             .collect();
         let opt_ins = coverage::opted_in(&settings);
         let roots = settings.scan_roots();
-        let protection = self.shared.cleanup.as_ref().map(|cleanup| cleanup.cleaner.protection()).unwrap_or_default();
+        let protection = self.shared.cleanup.as_ref().map_or_default(|cleanup| cleanup.cleaner.protection());
         let places = walked_places(
             &self.shared.registry,
             &*self.shared.ports.system.known_folders,

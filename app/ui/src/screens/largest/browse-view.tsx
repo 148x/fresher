@@ -25,7 +25,7 @@ const PAGE_SIZE = 100;
 const screenOf = (element: HTMLElement | null): HTMLElement | null => {
   let node = element;
 
-  while (node !== null && node.querySelector('h1') === null) {
+  while (node?.querySelector('h1') === null) {
     node = node.parentElement;
   }
 

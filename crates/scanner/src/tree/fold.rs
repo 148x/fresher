@@ -118,7 +118,7 @@ pub(crate) fn fold(
 ) -> FolderBatch {
     let mut batch = FolderBatch::new(folder);
     for (position, (name, entry)) in listing.iter().enumerate() {
-        let found = hits.get(position).map(Hits::as_slice).unwrap_or_default();
+        let found = hits.get(position).map_or_default(Hits::as_slice);
         if entry.error.is_some() {
             batch.incomplete = true;
             continue;

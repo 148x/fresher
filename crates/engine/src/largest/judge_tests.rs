@@ -10,7 +10,7 @@ const TRASH: &str = "/home/.Trash";
 /// A scanned node `name` of `kind` at `path`, of 10 complete bytes, claimed by no one.
 fn node(path: &str, kind: NodeKind) -> (NodeInfo, PathBuf) {
     let path = PathBuf::from(path);
-    let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+    let name = path.file_name().map_or_default(|name| name.to_string_lossy().into_owned());
     let info = NodeInfo {
         id: NodeId::new(StateId::new(1), 1),
         name,

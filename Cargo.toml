@@ -5,14 +5,14 @@ members = ["app/tauri", "crates/*", "modules/*"]
 [workspace.package]
 version = "0.5.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.101"
 publish = false
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
-crc32fast = "=1.5.5"
+crc32fast = "=1.5.6"
 criterion = { version = "=0.8.2", default-features = false, features = ["cargo_bench_support"] }
-libc = "=0.2.191"
+libc = "=0.2.192"
 miniz_oxide = "=0.9.1"
 # The macOS Trash call of `fresher-macos` (plan 008/03); each crate names the classes it uses as features.
 objc2 = "=0.6.5"
@@ -21,11 +21,11 @@ proptest = "=1.12.0"
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 tempfile = "=3.27.0"
-thiserror = "=2.0.21"
+thiserror = "=2.0.27"
 ts-rs = "=12.0.1"
-toml = "=1.2.1"
-tracing = "=0.1.44"
-trybuild = "=1.0.125"
+toml = "=1.2.3"
+tracing = "=0.1.45"
+trybuild = "=1.0.128"
 
 # Every crate opts in with `[lints] workspace = true` (docs/quality.md, "Layer 2").
 [workspace.lints.rust]

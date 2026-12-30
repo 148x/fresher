@@ -104,5 +104,5 @@ impl Report {
 
 /// The folder's name, as text.
 fn name(folder: &Path) -> String {
-    folder.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default()
+    folder.file_name().map_or_default(|name| name.to_string_lossy().into_owned())
 }

@@ -43,8 +43,7 @@ fn arg<'a>(text: &'a Text, name: &str) -> Option<&'a str> {
 
 /// The run's left-out lines as (folder name, reason without the module's prefix).
 fn left_out(run: &ModuleRun) -> Vec<(String, &str)> {
-    let name =
-        |item: &LeftOutItem| item.path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+    let name = |item: &LeftOutItem| item.path.file_name().map_or_default(|name| name.to_string_lossy().into_owned());
     run.left_out
         .iter()
         .map(|item| (name(item), item.reason.as_str().trim_start_matches("device-backups.left-out.")))

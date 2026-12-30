@@ -91,7 +91,7 @@ pub(crate) fn pretty(record: &impl Serialize) -> io::Result<Vec<u8>> {
 
 /// Replaces `snapshot` whole with `bytes`: a temporary file in `folder` (the snapshot's own), synced, renamed over it.
 pub(crate) fn replace(folder: &Path, snapshot: &Path, bytes: &[u8]) -> io::Result<()> {
-    let stem = snapshot.file_stem().map(|stem| stem.to_string_lossy().into_owned()).unwrap_or_default();
+    let stem = snapshot.file_stem().map_or_default(|stem| stem.to_string_lossy().into_owned());
     let mut temporary = tempfile::Builder::new().prefix(&format!(".{stem}.")).suffix(".tmp").tempfile_in(folder)?;
     temporary.write_all(bytes)?;
     temporary.as_file().sync_all()?;

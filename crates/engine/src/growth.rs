@@ -57,8 +57,7 @@ pub(crate) fn at_end(shared: &Shared, built: &BuiltPoint, seen: &Seen) -> Option
     let told = |category: CategoryId| grew.categories.iter().any(|(grown, _)| *grown == category);
     let left_out = seen.left_out.iter().filter(|item| told(item.category));
     let left_out = left_out.map(|item| (item.category, item.path.clone())).collect();
-    let cleaned =
-        shared.cleanup.as_ref().map(|ports| cleaned_since(ports, then.at, now.at, &built.ignored)).unwrap_or_default();
+    let cleaned = shared.cleanup.as_ref().map_or_default(|ports| cleaned_since(ports, then.at, now.at, &built.ignored));
     let home = shared.home()?;
     Some(KeptGrowth { grew, places, rows, home, left_out, cleaned, ignored: built.ignored.clone() })
 }

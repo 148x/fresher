@@ -68,7 +68,7 @@ impl Report {
             Verdict::NotClaimed => {}
             Verdict::LeftOut(reason) => {
                 let Some((_, key)) = self.left_out.iter().find(|(known, _)| *known == reason) else { return };
-                let name = candidate.path.file_name().map(|name| name.to_string_lossy()).unwrap_or_default();
+                let name = candidate.path.file_name().map_or_default(|name| name.to_string_lossy());
                 out.left_out(LeftOutItem {
                     category: category.id(),
                     reason: key.clone(),

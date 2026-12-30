@@ -98,7 +98,7 @@ impl Matcher {
             {
                 facts.markers.extend_from_slice(found.as_slice());
             }
-            for slot in self.siblings.get(name).map(Vec::as_slice).unwrap_or_default() {
+            for slot in self.siblings.get(name).map_or_default(Vec::as_slice) {
                 facts.siblings.push((slot.interest, 1 << slot.bit));
             }
         }

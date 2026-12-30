@@ -342,10 +342,7 @@ mod negative {
 
     /// What each app's row says, the last committed state's bundles measured or not.
     fn rows_grew(engine: &Engine) -> Vec<GrownSince> {
-        engine
-            .apps(AppsQuery::default())
-            .map(|view| view.apps.iter().filter_map(|row| row.grew).collect())
-            .unwrap_or_default()
+        engine.apps(AppsQuery::default()).map_or_default(|view| view.apps.iter().filter_map(|row| row.grew).collect())
     }
 
     #[test]

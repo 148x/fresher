@@ -129,13 +129,10 @@ fn reasons(
 
 /// The name of a map drawn without the volume's facts: the first root's folder name, or its whole path (`/`).
 fn root_name(roots: &[RootOnVolume]) -> String {
-    roots
-        .first()
-        .map(|root| match root.path.file_name() {
-            Some(name) => name.to_string_lossy().into_owned(),
-            None => root.path.display().to_string(),
-        })
-        .unwrap_or_default()
+    roots.first().map_or_default(|root| match root.path.file_name() {
+        Some(name) => name.to_string_lossy().into_owned(),
+        None => root.path.display().to_string(),
+    })
 }
 
 /// A part of the volume that is not files of the scan: removing it is not a choice, so it frees nothing.

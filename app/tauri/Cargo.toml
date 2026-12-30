@@ -11,7 +11,7 @@ license.workspace = true
 workspace = true
 
 [build-dependencies]
-tauri-build = { version = "=2.7.4", features = [] }
+tauri-build = { version = "=2.8.1", features = [] }
 # `build/flags.rs`: the build's flags.
 toml.workspace = true
 
@@ -47,8 +47,8 @@ fresher-system = { path = "../../crates/system" }
 # Sandbox mode, debug builds only: its Trash (`FakeTrash`) and its stated facts (`FactsLens`, `StatedFacts`);
 # the shell's tests' fakes.
 fresher-testing = { path = "../../crates/testing" }
-tauri = { version = "=2.12.5", features = ["macos-private-api"] }
-tauri-plugin-dialog = "=2.8.4"
+tauri = { version = "=2.13.1", features = ["macos-private-api"] }
+tauri-plugin-dialog = "=2.9.0"
 # The next three serve the development run record (`src/dev_runs/`), debug builds only.
 serde.workspace = true
 serde_json.workspace = true
@@ -57,7 +57,7 @@ thiserror.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
-tauri = { version = "=2.12.5", features = ["test"] }
+tauri = { version = "=2.13.1", features = ["test"] }
 ts-rs.workspace = true
 # The tests of `build/flags.rs`, compiled into the lib's tests.
 toml.workspace = true

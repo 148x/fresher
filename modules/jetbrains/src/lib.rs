@@ -255,7 +255,7 @@ impl JetBrainsModule {
             };
             let title = args(Text::new(self.uninstalled_title.of(folder.place).clone()));
             let reason = args(Text::new(self.uninstalled_reason.clone())).with("days", TextArg::Count(u64::from(days)));
-            let name = folder.path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+            let name = folder.path.file_name().map_or_default(|name| name.to_string_lossy().into_owned());
             let identity = format!("{}/{name}", folder.place.identity());
             let subject = Subject::Path(folder.path.clone());
             let removal = Removal::MoveToTrash(folder.path);

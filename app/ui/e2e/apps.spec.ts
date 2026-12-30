@@ -468,7 +468,9 @@ test.describe('positive cases', () => {
     await expect(uninstallButton(page)).toHaveCount(0);
     await page.getByRole('button', { name: 'Show in Finder' }).click();
 
-    await expect.poll(() => page.evaluate((key) => (globalThis as never)[key] as number[], REVEALED)).toEqual([4]);
+    await expect
+      .poll(() => page.evaluate((key) => (globalThis as unknown as Record<string, number[]>)[key], REVEALED))
+      .toEqual([4]);
   });
 
   test('an uninstall comes back by put back from History', async ({ page }) => {

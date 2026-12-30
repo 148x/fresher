@@ -279,7 +279,7 @@ fn check_in_trash(
         return Err(failure(name, problem));
     }
     for path in trashed {
-        let file_name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+        let file_name = path.file_name().map_or_default(|name| name.to_string_lossy().into_owned());
         let held: Snapshot = before
             .iter()
             .filter(|(entry, _)| entry.starts_with(path))

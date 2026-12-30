@@ -30,7 +30,7 @@ impl Matcher {
             if entry.error.is_some() || name == CACHEDIR_TAG.as_bytes() && entry.kind != EntryKind::File {
                 continue;
             }
-            for slot in self.held.get(name).map(Vec::as_slice).unwrap_or_default() {
+            for slot in self.held.get(name).map_or_default(Vec::as_slice) {
                 if let Some(found) = held.iter_mut().find(|found| found.interest == slot.interest) {
                     found.holds |= 1 << slot.bit;
                 }

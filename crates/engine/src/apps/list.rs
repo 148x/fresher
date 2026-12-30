@@ -153,9 +153,8 @@ pub(crate) fn row(listing: &Listing<'_>, index: usize, app: &InstalledApp) -> Li
             Ordering::Equal | Ordering::Greater => OtherCopy::Other,
         }
     });
-    let copies = twin_of(listing.cx.twins, index)
-        .filter(|twin| twin.carrier == index && twin.offered)
-        .map(|twin| {
+    let copies =
+        twin_of(listing.cx.twins, index).filter(|twin| twin.carrier == index && twin.offered).map_or_default(|twin| {
             let others = twin.copies.iter().filter(|&&at| at != index);
             let mut copy = |at: usize| {
                 let copy = listing.installed.get(at)?;
@@ -166,8 +165,7 @@ pub(crate) fn row(listing: &Listing<'_>, index: usize, app: &InstalledApp) -> Li
                 })
             };
             others.filter_map(|&at| copy(at)).collect()
-        })
-        .unwrap_or_default();
+        });
     Listed {
         index,
         offer,

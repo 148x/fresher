@@ -117,7 +117,7 @@ impl Mode {
             Build::Release => None,
             Build::Development => Some(Self::Mac),
             Build::Sandbox { path, .. } => {
-                let last = path.file_name().map(|name| name.to_string_lossy()).unwrap_or_default();
+                let last = path.file_name().map_or_default(|name| name.to_string_lossy());
                 let safe: String = last
                     .chars()
                     .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '-' })

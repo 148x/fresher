@@ -47,7 +47,7 @@ pub(crate) fn check_growth(name: &str, file: &CaseFile, engine: &Engine) -> Resu
             Some(growth) => Err(failure(name, format!("a growth is told with no earlier scan: {growth:?}"))),
         };
     }
-    let mut told = growth.as_ref().map(told).unwrap_or_default();
+    let mut told = growth.as_ref().map_or_default(told);
     for case in file.cases() {
         for grew in case.grew() {
             let named = (kind_name(grew.kind()), grew.name().to_owned());

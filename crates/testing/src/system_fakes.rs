@@ -189,7 +189,7 @@ impl InstalledApps for FakeInstalledApps {
 
     fn find(&self, ids: &[BundleId], _cancel: &CancelToken) -> Result<Vec<PathBuf>, SystemError> {
         let latest = self.answer(self.calls().saturating_sub(1));
-        let listed = latest.as_ref().map(|list| list.apps.as_slice()).unwrap_or_default();
+        let listed = latest.as_ref().map_or_default(|list| list.apps.as_slice());
         Ok(listed
             .iter()
             .chain(&self.elsewhere)

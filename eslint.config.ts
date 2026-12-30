@@ -112,6 +112,8 @@ const typescriptConfig: Linter.Config = {
     ],
     '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
     '@typescript-eslint/no-shadow': 'error',
+    // An exported value keeps its written type, also where it equals the inferred one (CLAUDE.md, "TypeScript").
+    '@typescript-eslint/no-unnecessary-type-annotations': 'off',
     '@typescript-eslint/no-unused-vars': ['error', { args: 'after-used', ignoreRestSiblings: false, vars: 'all' }],
     // Conflicts with no-non-null-assertion from the strict preset: keep explicit `as` casts.
     '@typescript-eslint/non-nullable-type-assertion-style': 'off',

@@ -21,7 +21,7 @@ const FINDER_KEEPS_FOR: u64 = 30 * 24 * 60 * 60;
 pub(crate) fn view(shared: &Shared) -> TrashView {
     let state = lock_anyway(&shared.results).state();
     let home = shared.ports.system.known_folders.locate(KnownFolder::Trash);
-    let trashes = shared.cleanup.as_ref().map(|ports| ports.trashes.clone()).unwrap_or_default();
+    let trashes = shared.cleanup.as_ref().map_or_default(|ports| ports.trashes.clone());
     let mut tally = Tally { trash: TrashFolders::new(home.clone(), trashes), folders: Vec::new() };
     if let Some(home) = &home {
         tally.folder(home);

@@ -64,7 +64,7 @@ pub(crate) fn check_insights(name: &str, file: &CaseFile, described: &[(ModuleId
 /// Fails when the identities of the system's `holders` the core described differ from those the file's `[system]`
 /// states (none when it states nothing), in order.
 pub(crate) fn check_holders(name: &str, file: &CaseFile, holders: &[Insight]) -> Result<(), Failure> {
-    let expected = file.system().map(fresher_sandbox::StatedSystem::holders).unwrap_or_default();
+    let expected = file.system().map_or_default(fresher_sandbox::StatedSystem::holders);
     let described: Vec<&str> = holders.iter().map(Insight::identity).collect();
     if described == expected {
         return Ok(());

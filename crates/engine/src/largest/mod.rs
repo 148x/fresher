@@ -272,7 +272,7 @@ fn home_in(shared: &Shared, state: &dyn DiskState) -> Option<(HomePlaces, NodeId
 /// What the cleaner refuses; nothing for an engine that cannot clean. Never the cleanup context's protection, which
 /// adds the ignore list: the ignore list is judged on its own.
 fn protection(shared: &Shared) -> Protection {
-    shared.cleanup.as_ref().map(|cleanup| cleanup.cleaner.protection()).unwrap_or_default()
+    shared.cleanup.as_ref().map_or_default(|cleanup| cleanup.cleaner.protection())
 }
 
 fn ground<'a>(committed: &'a Committed, places: &'a HomePlaces, protection: &'a Protection) -> Ground<'a> {

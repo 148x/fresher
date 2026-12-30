@@ -555,9 +555,9 @@ impl<'a> Output<'a> {
         if let ModuleOutcome::Failed { reason } = &outcome {
             tracing::warn!(module = module.as_str(), reason = reason.key().as_str(), "a module failed");
         }
-        let mut left_out = self.left_outs.get_mut(index).map(LeftOuts::take).unwrap_or_default();
+        let mut left_out = self.left_outs.get_mut(index).map_or_default(LeftOuts::take);
         left_out.retain(|count| !self.withheld.hides_category(count.category));
-        let mut insights = self.insights.get_mut(index).map(|(_, given)| std::mem::take(given)).unwrap_or_default();
+        let mut insights = self.insights.get_mut(index).map_or_default(|(_, given)| std::mem::take(given));
         for insight in &mut insights {
             insight.retain_parts(|part| !self.withheld.hides_level(part.danger));
         }

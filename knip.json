@@ -6,7 +6,7 @@
       "ignoreBinaries": ["gitleaks", "rustfmt", "shellcheck", "taplo", "typos"]
     },
     "app/ui": {
-      "entry": ["gallery.html", "src/gallery/main.tsx", "src/**/*.stories.tsx"],
+      "entry": ["src/gallery/main.tsx", "src/**/*.stories.tsx"],
       "ignore": ["src/**/*.generated.ts"]
     }
   }

@@ -111,8 +111,7 @@ impl SystemFacts {
     pub fn launch_agents(&self) -> &[LaunchAgent] {
         self.launch_agents.get_or_init(|| {
             self.locate(KnownFolder::Library)
-                .map(|library| self.ports.apps.launch_agents(&library.join(LAUNCH_AGENTS)))
-                .unwrap_or_default()
+                .map_or_default(|library| self.ports.apps.launch_agents(&library.join(LAUNCH_AGENTS)))
         })
     }
 
