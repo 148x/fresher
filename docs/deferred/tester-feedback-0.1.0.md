@@ -1,7 +1,8 @@
 # Testers' feedback on 0.1.0
 
 **Agreed:** 2026-11-26 and 2026-11-27, by the user, who relayed it · **Due at:** 0.6.0 planning (moved from 0.2.0
-planning by the agent on 2026-12-16, under the user's delegation: both open points need mockups and the user)
+planning by the agent on 2026-12-16, under the user's delegation: both open points need mockups and the user). Planned on 2026-12-30:
+both points are in the 0.6.0 list of [the plans](../plans/README.md) (rows 3 and 5), each with its own design to come
 
 ## What is postponed
 

@@ -61,6 +61,24 @@ release is 0.1.0, for testers (the user, 2026-11-25); how a release is cut: [`..
 Not in 0.5.0: folder-level comparison (010), plan [014](./014-onboarding/readme.md) and new names for the danger levels
 ([Simpler words and screens](../ideas/simpler-words-and-screens.md)).
 
+**0.6.0, "clear, and not scary to remove"** (the user, 2026-12-30; the release not before 2027-01-22):
+
+| Order | What                                                                                                             |
+| ----- | ---------------------------------------------------------------------------------------------------------------- |
+| 1     | all dependencies updated, on their own branch                                                                    |
+| 2     | [066](./066-self-run-test-cases/readme.md), parts 1 and 2: the deletion cases run by a command                   |
+| 3     | new names for the danger levels and a "Review" step in sight ([Simpler words and screens](../ideas/simpler-words-and-screens.md), [testers' feedback](../deferred/tester-feedback-0.1.0.md)); mockups first |
+| 4     | a card on a finding: [why it is safe to remove](../ideas/why-it-is-safe.md) and [how to get it back](../ideas/how-to-get-it-back.md) |
+| 5     | a line on the scan's result: how much of the used space it explains, and where to look for the rest ([testers' feedback](../deferred/tester-feedback-0.1.0.md)) |
+| 6     | 066, parts 3 to 5, after the screens have changed; the first to move out if time is short                         |
+| 7     | the walk, the test cases and the release                                                                         |
+
+Rows 3 to 5 have no plan yet: each gets its design and the user's approval before it is built.
+
+After it, 0.7.0: [a command-line report](../ideas/command-line-report.md) that only reads, and a skill for AI agents over
+it ([A read-only interface for AI coding agents](../ideas/ai-agent-interface.md)). It waits for 0.6.0 because its JSON
+carries the names of the levels and the commands that bring things back.
+
 | #   | Global plan                                                          | Status         | Version | Modules                                           |
 | --- | -------------------------------------------------------------------- | -------------- | ------- | ------------------------------------------------- |
 | 001 | [Repository setup](./001-repository-setup/readme.md)                 | ✔️ done        | 0.0.1   | repo, ci, workspace, app                          |
