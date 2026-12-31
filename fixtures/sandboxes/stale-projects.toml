@@ -880,10 +880,6 @@ items = 1
 name = "a .terraform folder without its lock file is never claimed"
 kind = "negative"
 [[case.dir]]
-path = "home/Code"
-age = "400d"
-changed = "400d"
-[[case.dir]]
 path = "home/Code/terraform-bare"
 age = "400d"
 changed = "400d"

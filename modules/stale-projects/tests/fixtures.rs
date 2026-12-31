@@ -60,7 +60,7 @@ mod negative {
     use fresher_core::{ModuleOutcome, NewFinding};
 
     use crate::support::{kept, not_claimed};
-    use crate::{BUILD_OUTPUT, CACHE, DEPENDENCIES, PYTHON, TERRAFORM, TOOL_CACHES, held, identities, left_out};
+    use crate::{BUILD_OUTPUT, CACHE, DEPENDENCIES, PYTHON, TOOL_CACHES, held, identities, left_out};
 
     #[test]
     fn nothing_in_the_not_claimed_home_is_claimed_or_left_out() {

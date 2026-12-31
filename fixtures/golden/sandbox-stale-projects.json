@@ -427,7 +427,7 @@
             }
           },
           {
-            "allocated": 67161492,
+            "allocated": 67162947,
             "part": {
               "kind": "remainder",
               "outsideScan": true,
@@ -454,7 +454,7 @@
             }
           },
           {
-            "allocated": 737718892,
+            "allocated": 737717437,
             "part": {
               "kind": "disk-own"
             }
@@ -1850,10 +1850,10 @@
       },
       {
         "kind": "file",
-        "logical_size": 18169,
+        "logical_size": 19624,
         "path": "world.toml"
       }
     ],
-    "totalLogicalSize": 478612
+    "totalLogicalSize": 480067
   }
 }
